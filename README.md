@@ -29,21 +29,11 @@ KGCORE key CK, per TS 55.216 (e.g. 64-bit Kc → CK = Kc‖Kc).
 git clone https://github.com/daedalus/a5-gsm-demos.git
 cd a5-gsm-demos
 
-python3 demo_src/a5_demo.py                                    # A5/1 default
-python3 demo_src/a5_demo.py --algorithm A5/2 --message "Hello GSM" \
-    --key 0123456789ABCDEF --frame 191624
-python3 demo_src/a5_demo.py --algorithm A5/3 --message "Hello GSM" \
-    --key 2BD6459F82C5BC00 --frame 2421263
-python3 demo_src/a5_demo.py --algorithm ECSD --message "ECSD test" \
-    --key 2BD6459F82C5BC00 --frame 2421263
-python3 demo_src/a5_demo.py --algorithm GEA3 --message "GEA3 test" \
-    --key 2BD6459F82C5BC00 --frame 1361375759 --direction uplink
+# A5/3-GSM keystream for TS 55.217 set 1 (BLOCK1):
+python3 -c "from CryptoMobile.A5 import a5_3_gsm; \
+  print(a5_3_gsm(bytes.fromhex('2BD6459F82C5BC00'), 0x24F20F)[0].hex())"
+# -> 889eeaaf9ed1ba1abbd8436232e440
 ```
-
-Message limits: ≤14 bytes for GSM 114-bit bursts, ≤43 bytes for ECSD,
-any length for GEA3. `--frame` is the 22-bit COUNT for A5/1/2/3/ECSD
-and the 32-bit INPUT for GEA3; `CryptoMobile.A5.a5_fn_to_count(fn)`
-converts a TDMA frame number to COUNT.
 
 ## Library usage
 
@@ -61,19 +51,24 @@ Keystream blocks that are not a whole number of bytes (114/348 bits)
 are returned left-aligned in whole bytes with zero padding in the
 least significant bits, matching the presentation in TS 55.217.
 
+Frame inputs are the 22-bit COUNT for A5/1/2/3/ECSD and the 32-bit
+INPUT + DIRECTION for GEA3; `CryptoMobile.A5.a5_fn_to_count(fn)`
+converts a TDMA frame number to COUNT.
+
 ## Verification
 
 ```bash
 python3 test_our_impl.py
 ```
 
-Checks this implementation against **all 15 test sets in
-`implementorstestdata.pdf` (3GPP TS 55.217)** — A5/3-GSM, A5/3-ECSD
-and GEA3 at KLEN 64/80/128 — including every printed intermediate
-(Initial A, modified key, Modified A, and all 110 feedback KASUMI
-rows), parsed directly from the PDF. A5/1/A5/2 are additionally
-checked against libosmocore's published `tests/a5` vectors.
-See `IMPLEMENTATION_RESULTS.txt` for a captured passing run.
+Checks this implementation against **all 15 test sets in 3GPP
+TS 55.217** — A5/3-GSM, A5/3-ECSD and GEA3 at KLEN 64/80/128 —
+including every printed intermediate (Initial A, modified key,
+Modified A, and all 110 feedback KASUMI rows), parsed directly from
+the PDF. Supply `implementorstestdata.pdf` locally in the repo root
+(it is gitignored and not redistributed here). A5/1/A5/2 are
+additionally checked against libosmocore's published `tests/a5`
+vectors. See `IMPLEMENTATION_RESULTS.txt` for a captured passing run.
 
 `test_pdf_vectors.py` is an earlier independent cross-check harness
 (KGCORE on top of two separate KASUMI backends, including the
@@ -86,11 +81,8 @@ and is not needed by the implementation.
 |---|---|
 | `CryptoMobile/A5.py` | KASUMI, KGCORE, A5/1, A5/2, A5/3-GSM/ECSD, GEA3 |
 | `CryptoMobile/kasumi_tables.py` | KASUMI S7/S9 tables (TS 35.202 constants) |
-| `demo_src/a5_demo.py` | CLI encrypt/decrypt demo (XOR with keystream) |
 | `test_our_impl.py` | Verifies `CryptoMobile.A5` against TS 55.217 + A5/1/2 vectors |
 | `test_pdf_vectors.py`, `kasumi_ref.py` | Independent cross-check harness and reference KASUMI |
-| `implementorstestdata.pdf` | 3GPP TS 55.217 V6.1.0 test data |
-| `a5_gsm_demos.zip` | Original supplied demo package |
 | `IMPLEMENTATION_RESULTS.txt`, `test_results.txt` | Captured verification runs |
 
 ## Security warning
@@ -104,7 +96,7 @@ new data.
 ## References
 
 - 3GPP TS 55.216 — A5/3 and GEA3 specifications (KGCORE)
-- 3GPP TS 55.217 — Implementors' test data (bundled as PDF)
+- 3GPP TS 55.217 — Implementors' test data
 - 3GPP TS 35.202 — KASUMI block cipher specification
 - Briceno, Goldberg & Wagner, *"A pedagogical implementation of the
   GSM A5/1 and A5/2 voice privacy encryption algorithms"*

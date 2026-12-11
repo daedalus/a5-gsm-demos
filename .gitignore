@@ -3,3 +3,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+
+# Supplied documents and extracted demo (kept local, not redistributed)
+*.pdf
+*.zip
+demo_src/
