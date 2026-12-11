@@ -1,0 +1,75 @@
+=== test_our_impl.py ===
+PASS  sec3 set1 KLEN=64
+PASS  sec3 set2 KLEN=64
+PASS  sec3 set3 KLEN=64
+PASS  sec3 set4 KLEN=80
+PASS  sec3 set5 KLEN=128
+PASS  sec4 set1 KLEN=64
+PASS  sec4 set2 KLEN=64
+PASS  sec4 set3 KLEN=64
+PASS  sec4 set4 KLEN=80
+PASS  sec4 set5 KLEN=128
+PASS  sec5 set1 KLEN=64
+PASS  sec5 set2 KLEN=64
+PASS  sec5 set3 KLEN=64
+PASS  sec5 set4 KLEN=80
+PASS  sec5 set5 KLEN=128
+PASS  A5/1/A5/2 libosmocore vectors
+
+ALL PASS: CryptoMobile/A5 (our implementation) matches TS 55.217, all 15 sets
+
+=== demo matrix ===
+Algorithm : A5/1
+Frame     : 191624 (0x02ec88)
+Direction : downlink
+Plaintext : b'Hello GSM'
+Key       : 0123456789abcdef
+Keystream : cba25576175d3b1c (first up to 64 bits)
+Ciphertext: 83c7391a787d7c4f36
+Decrypted : b'Hello GSM'
+Round trip: PASS
+Algorithm : A5/2
+Frame     : 191624 (0x02ec88)
+Direction : downlink
+Plaintext : b'Hello GSM'
+Key       : 0123456789abcdef
+Keystream : 459c88c382b7ffb3 (first up to 64 bits)
+Ciphertext: 0df9e4afed97b8e0d5
+Decrypted : b'Hello GSM'
+Round trip: PASS
+Algorithm : A5/3
+Frame     : 2421263 (0x24f20f)
+Direction : downlink
+Plaintext : b'Hello GSM'
+Key       : 2bd6459f82c5bc00
+Keystream : 889eeaaf9ed1ba1a (first up to 64 bits)
+Ciphertext: c0fb86c3f1f1fd49f6
+Decrypted : b'Hello GSM'
+Round trip: PASS
+Algorithm : A5/3
+Frame     : 2421263 (0x24f20f)
+Direction : uplink
+Plaintext : b'Hello GSM'
+Key       : 2bd6459f82c5bc00
+Keystream : 5ca3406aa244cf69 (first up to 64 bits)
+Ciphertext: 14c62c06cd64883a82
+Decrypted : b'Hello GSM'
+Round trip: PASS
+Algorithm : ECSD
+Frame     : 2421263 (0x24f20f)
+Direction : downlink
+Plaintext : b'ECSD test vector check!'
+Key       : 2bd6459f82c5bc00
+Keystream : f75e663acea21ec9 (first up to 64 bits)
+Ciphertext: b21d357eeed67bbaa49d9fee0f47d76b09fdeb6f79450e
+Decrypted : b'ECSD test vector check!'
+Round trip: PASS
+Algorithm : GEA3
+Frame     : 1361375759 (0x5124f20f)
+Direction : uplink
+Plaintext : b'GEA3 GPRS test'
+Key       : 2bd6459f82c5bc00
+Keystream : f0270aaf26851d2a (first up to 64 bits)
+Ciphertext: b7624b9c06c24d781da8b82db888
+Decrypted : b'GEA3 GPRS test'
+Round trip: PASS

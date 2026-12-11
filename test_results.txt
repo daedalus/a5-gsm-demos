@@ -1,0 +1,45 @@
+Parsed 15 test sets from implementorstestdata.pdf
+
+-- backend: pure-python(kasumi_ref) --
+  PASS §3 set1 A5/3-GSM KLEN=64
+  PASS §3 set2 A5/3-GSM KLEN=64
+  PASS §3 set3 A5/3-GSM KLEN=64
+  PASS §3 set4 A5/3-GSM KLEN=80
+  PASS §3 set5 A5/3-GSM KLEN=128
+  PASS §4 set1 A5/3-ECSD KLEN=64
+  PASS §4 set2 A5/3-ECSD KLEN=64
+  PASS §4 set3 A5/3-ECSD KLEN=64
+  PASS §4 set4 A5/3-ECSD KLEN=80
+  PASS §4 set5 A5/3-ECSD KLEN=128
+  PASS §5 set1 GEA3 KLEN=64
+  PASS §5 set2 GEA3 KLEN=64
+  PASS §5 set3 GEA3 KLEN=64
+  PASS §5 set4 GEA3 KLEN=80
+  PASS §5 set5 GEA3 KLEN=128
+
+-- backend: pykasumi(reference-C) --
+  PASS §3 set1 A5/3-GSM KLEN=64
+  PASS §3 set2 A5/3-GSM KLEN=64
+  PASS §3 set3 A5/3-GSM KLEN=64
+  PASS §3 set4 A5/3-GSM KLEN=80
+  PASS §3 set5 A5/3-GSM KLEN=128
+  PASS §4 set1 A5/3-ECSD KLEN=64
+  PASS §4 set2 A5/3-ECSD KLEN=64
+  PASS §4 set3 A5/3-ECSD KLEN=64
+  PASS §4 set4 A5/3-ECSD KLEN=80
+  PASS §4 set5 A5/3-ECSD KLEN=128
+  PASS §5 set1 GEA3 KLEN=64
+  PASS §5 set2 GEA3 KLEN=64
+  PASS §5 set3 GEA3 KLEN=64
+  PASS §5 set4 GEA3 KLEN=80
+  PASS §5 set5 GEA3 KLEN=128
+
+== demo_src/a5_demo.py ==
+  [demo as-is] A5/3 FAILS (no backend): A5/3 backend not installed. Install the CryptoMobile package from the pycrate project; see README.md. No substitute cipher is used.
+  [demo as-is] A5/1 FAILS: RuntimeError: libosmocore not found. Install it with your OS package manager (for Debian/Ubuntu: sudo apt install libosmocore-dev).
+  [demo as-is] 80-bit Kc (set 4) rejected: GSM A5/3 uses a 64-bit Kc in the GSM profile
+  [demo as-is] 128-bit Kc (set 5) rejected: GSM A5/3 uses a 64-bit Kc in the GSM profile
+  [demo+shim] A5/3 downlink vs PDF BLOCK1 -> PASS
+  [demo+shim] encrypt/decrypt round-trip -> PASS
+
+SUMMARY: PDF vectors PASS | demo-as-is broken (missing backends, see above) | demo+KGCORE-shim PASS
